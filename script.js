@@ -23,14 +23,13 @@ function go(page){
    GOOGLE SHEETS
 ========================= */
 
-
 const SCRIPT_URL =
 "https://script.google.com/macros/s/AKfycbwZn7uwpf6ZTYMAtqBe5ULjCaJnDXlQblL8FE6vntAKVyNjK9PlfgxtvMbleingzFrRuQ/exec";
 
 
 
 /* =========================
-   UNIQUE GUEST ID
+   GUEST ID
 ========================= */
 
 
@@ -41,12 +40,13 @@ window.location.search
 
 
 const guestID =
-params.get("id") || "TEST001";
+params.get("id");
+
 
 
 
 /* =========================
-   CHECK IF ALREADY RSVP
+   CHECK IF RSVP DONE
 ========================= */
 
 
@@ -59,6 +59,7 @@ async function checkGuest(){
 
 
     try{
+
 
         const response =
         await fetch(
@@ -76,7 +77,7 @@ async function checkGuest(){
         if(result.trim()=="DONE"){
 
 
-            // hide RSVP screen
+            // tanggal RSVP
 
             const rsvp =
             document.getElementById("s5");
@@ -87,6 +88,17 @@ async function checkGuest(){
                 rsvp.remove();
 
             }
+
+
+            // open details
+
+            window.addEventListener(
+            "load",
+            ()=>{
+
+                go(3);
+
+            });
 
 
         }
@@ -102,6 +114,7 @@ async function checkGuest(){
 
 
 checkGuest();
+
 
 
 
@@ -172,6 +185,7 @@ new Date(
 
 
 
+
 function updateCountdown(){
 
 
@@ -195,6 +209,7 @@ weddingDate - now;
 
 
 
+
 if(gap <= 0){
 
 
@@ -205,6 +220,7 @@ if(gap <= 0){
     return;
 
 }
+
 
 
 
@@ -236,10 +252,9 @@ Math.floor(
 
 
 
+
 countdown.innerHTML =
 `${days}D ${hours}H ${mins}M`;
-
-
 
 }
 
@@ -251,6 +266,7 @@ setInterval(
 updateCountdown,
 1000
 );
+
 
 
 
@@ -295,6 +311,19 @@ document
 
 
 
+if(!guestID){
+
+    alert(
+    "Invalid guest link"
+    );
+
+    return;
+
+}
+
+
+
+
 if(name.trim()==""){
 
 
@@ -335,7 +364,8 @@ const data = {
     name:name,
 
 
-    attend:attendance.value,
+    attend:
+    attendance.value,
 
 
     guests:guests,
@@ -365,7 +395,6 @@ headers:{
 
 "Content-Type":
 "text/plain"
-
 
 },
 
@@ -445,7 +474,6 @@ if(guestInput.value < 1){
     guestInput.value = 1;
 
 }
-
 
 
 });
