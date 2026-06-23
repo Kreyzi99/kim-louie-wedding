@@ -52,14 +52,12 @@ params.get("id");
 
 async function checkGuest(){
 
-
     if(!guestID){
         return;
     }
 
 
     try{
-
 
         const response =
         await fetch(
@@ -73,32 +71,23 @@ async function checkGuest(){
         await response.text();
 
 
-
         if(result.trim()=="DONE"){
 
-
-            // tanggal RSVP
 
             const rsvp =
             document.getElementById("s5");
 
 
             if(rsvp){
-
                 rsvp.remove();
-
             }
 
 
-            // open details
-
-            window.addEventListener(
-            "load",
-            ()=>{
+            setTimeout(()=>{
 
                 go(3);
 
-            });
+            },500);
 
 
         }
@@ -111,7 +100,6 @@ async function checkGuest(){
     }
 
 }
-
 
 checkGuest();
 
