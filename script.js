@@ -71,23 +71,28 @@ async function checkGuest(){
         await response.text();
 
 
+
         if(result.trim()=="DONE"){
 
+
+            // hide RSVP
 
             const rsvp =
             document.getElementById("s5");
 
 
             if(rsvp){
-                rsvp.remove();
+                rsvp.style.display = "none";
             }
 
+
+            // open details after reload
 
             setTimeout(()=>{
 
                 go(3);
 
-            },500);
+            },100);
 
 
         }
@@ -97,11 +102,19 @@ async function checkGuest(){
 
         console.log(error);
 
+        // if error, stay normal
+        go(1);
+
     }
 
 }
 
-checkGuest();
+
+window.addEventListener("load", ()=>{
+
+    checkGuest();
+
+});
 
 
 
