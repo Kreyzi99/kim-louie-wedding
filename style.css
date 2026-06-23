@@ -1,0 +1,337 @@
+:root{
+    --burgundy:#6D2932;
+    --khaki:#C3B091;
+    --peach:#F4C7B8;
+    --white:#ffffff;
+}
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+}
+
+body{
+    font-family:'Montserrat',sans-serif;
+    overflow:hidden;
+    background:#fafafa;
+}
+
+/* Screens */
+
+.screen{
+    display:none;
+    width:100%;
+    height:100vh;
+    padding:20px;
+    justify-content:center;
+    align-items:center;
+    flex-direction:column;
+    text-align:center;
+}
+
+.active{
+    display:flex;
+}
+
+/* Cover */
+
+#s1{
+    background:linear-gradient(
+        135deg,
+        var(--burgundy),
+        var(--peach)
+    );
+    color:white;
+}
+
+h1{
+    font-family:'Playfair Display',serif;
+    font-size:55px;
+    margin-bottom:10px;
+}
+
+.subtitle{
+    letter-spacing:3px;
+    margin-bottom:15px;
+}
+
+#guestWelcome{
+    margin-bottom:15px;
+    font-size:18px;
+}
+
+/* Letter Animation */
+
+#title span{
+    opacity:0;
+    display:inline-block;
+    animation:fadeLetter .6s forwards;
+}
+
+#title span:nth-child(1){animation-delay:.1s;}
+#title span:nth-child(2){animation-delay:.2s;}
+#title span:nth-child(3){animation-delay:.3s;}
+#title span:nth-child(4){animation-delay:.4s;}
+#title span:nth-child(5){animation-delay:.5s;}
+#title span:nth-child(6){animation-delay:.6s;}
+#title span:nth-child(7){animation-delay:.7s;}
+#title span:nth-child(8){animation-delay:.8s;}
+#title span:nth-child(9){animation-delay:.9s;}
+#title span:nth-child(10){animation-delay:1s;}
+#title span:nth-child(11){animation-delay:1.1s;}
+
+@keyframes fadeLetter{
+    from{
+        opacity:0;
+        transform:translateY(20px);
+    }
+    to{
+        opacity:1;
+        transform:translateY(0);
+    }
+}
+
+/* Buttons */
+
+button{
+    margin-top:20px;
+    padding:12px 24px;
+    border:none;
+    border-radius:12px;
+    background:var(--burgundy);
+    color:white;
+    cursor:pointer;
+    font-size:15px;
+    transition:.3s;
+}
+
+button:hover{
+    transform:scale(1.05);
+}
+
+/* Music Button */
+
+#musicBtn{
+    position:fixed;
+    top:15px;
+    right:15px;
+    z-index:999;
+}
+
+/* Cards */
+
+.card{
+    width:90%;
+    max-width:500px;
+    background:white;
+    padding:25px;
+    border-radius:20px;
+    box-shadow:0 8px 25px rgba(0,0,0,.12);
+}
+
+.card p{
+    margin-bottom:15px;
+}
+
+/* Form */
+
+input,
+textarea{
+    width:100%;
+    padding:12px;
+    margin-top:10px;
+    border-radius:10px;
+    border:1px solid #ddd;
+    font-size:14px;
+}
+
+textarea{
+    min-height:100px;
+    resize:none;
+}
+
+label{
+    display:block;
+    margin-top:10px;
+}
+
+/* Countdown */
+
+#countdown{
+    font-size:45px;
+    font-weight:bold;
+    color:var(--burgundy);
+}
+
+/* Gallery */
+
+.gallery{
+    width:90%;
+    max-width:700px;
+    display:grid;
+    grid-template-columns:repeat(2,1fr);
+    gap:12px;
+}
+
+.gallery img{
+    width:100%;
+    border-radius:15px;
+    object-fit:cover;
+}
+
+/* Map Button */
+
+.mapBtn{
+    display:inline-block;
+    margin-top:10px;
+    text-decoration:none;
+    background:var(--burgundy);
+    color:white;
+    padding:10px 18px;
+    border-radius:10px;
+}
+
+/* ROSE PETALS + GOLD SPARKLES */
+
+.effects{
+    position:fixed;
+    inset:0;
+    overflow:hidden;
+    pointer-events:none;
+    z-index:5;
+}
+
+
+.effects span{
+
+    position:absolute;
+    top:-60px;
+
+    font-size:26px;
+
+    animation:
+    sparkleFall linear infinite;
+
+    opacity:.45;
+
+}
+
+
+/* different positions */
+
+.effects span:nth-child(1){
+    left:5%;
+    animation-duration:12s;
+}
+
+.effects span:nth-child(2){
+    left:18%;
+    animation-duration:8s;
+    animation-delay:2s;
+}
+
+.effects span:nth-child(3){
+    left:32%;
+    animation-duration:15s;
+    animation-delay:5s;
+}
+
+.effects span:nth-child(4){
+    left:45%;
+    animation-duration:10s;
+    animation-delay:1s;
+}
+
+.effects span:nth-child(5){
+    left:60%;
+    animation-duration:13s;
+    animation-delay:4s;
+}
+
+.effects span:nth-child(6){
+    left:72%;
+    animation-duration:9s;
+    animation-delay:2s;
+}
+
+.effects span:nth-child(7){
+    left:85%;
+    animation-duration:14s;
+    animation-delay:6s;
+}
+
+.effects span:nth-child(8){
+    left:95%;
+    animation-duration:11s;
+    animation-delay:3s;
+}
+
+
+
+@keyframes sparkleFall{
+
+
+0%{
+
+    transform:
+    translateY(-80px)
+    rotate(0deg);
+
+}
+
+
+50%{
+
+    transform:
+    translateY(50vh)
+    translateX(50px)
+    rotate(180deg);
+
+}
+
+
+100%{
+
+    transform:
+    translateY(110vh)
+    translateX(-40px)
+    rotate(360deg);
+
+}
+
+}
+
+/* Mobile */
+
+@media(max-width:768px){
+
+    h1{
+        font-size:38px;
+    }
+
+    #countdown{
+        font-size:32px;
+    }
+
+    .gallery{
+        grid-template-columns:1fr;
+    }
+
+}
+
+.mapButtons{
+    display:flex;
+    gap:10px;
+    justify-content:center;
+    flex-wrap:wrap;
+}
+
+.mapBtn{
+    background:#6D2932;
+    color:white;
+    padding:12px 18px;
+    border-radius:12px;
+    text-decoration:none;
+    font-size:14px;
+}

@@ -1,0 +1,242 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Kim & Louie Wedding</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500;700&family=Montserrat:wght@300;400;600&display=swap" rel="stylesheet">
+
+<link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+<!-- Falling Petals -->
+<div class="effects">
+    <span>🌹</span>
+    <span>✨</span>
+    <span>🌹</span>
+    <span>✨</span>
+    <span>🌹</span>
+    <span>✨</span>
+    <span>🌹</span>
+    <span>✨</span>
+</div>
+
+<!-- Background Music -->
+<audio id="bgMusic" loop>
+    <source src="music.mp3" type="audio/mpeg">
+</audio>
+
+<button id="musicBtn">🎵 Music</button>
+
+<!-- SCREEN 1 -->
+<section id="s1" class="screen active">
+
+    <h1 id="title">
+        <span>K</span>
+        <span>I</span>
+        <span>M</span>
+        <span>&nbsp;</span>
+        <span>&</span>
+        <span>&nbsp;</span>
+        <span>L</span>
+        <span>O</span>
+        <span>U</span>
+        <span>I</span>
+        <span>E</span>
+    </h1>
+
+    <p class="subtitle">Wedding Invitation</p>
+
+    <p id="guestWelcome">
+        Dear Guest
+    </p>
+
+    <!-- <p>June 29, 2026</p> -->
+
+    <button onclick="go(2)">
+        Open Invitation
+    </button>
+
+</section>
+
+<!-- SCREEN 2 -->
+<!-- SCREEN 2 -->
+
+<section id="s2" class="screen">
+
+    <h2>Our Story ❤️</h2>
+
+    <div class="videoCard">
+
+        <video
+        id="storyVideo"
+        controls
+        playsinline>
+
+            <source 
+            src="story.mp4"
+            type="video/mp4">
+
+            Your browser does not support video.
+
+        </video>
+
+    </div>
+
+
+    <h2>Countdown To Our Big Day</h2>
+
+    <div id="countdown">
+        Loading...
+    </div>
+
+
+    <button onclick="go(3)">
+        Continue
+    </button>
+
+
+</section>
+
+<!-- SCREEN 3 -->
+<section id="s3" class="screen">
+
+    <h2>Wedding Details</h2>
+
+    <div class="card">
+
+        <p>
+            <strong>Ceremony</strong><br>
+            Nuestra Señora de Asuncion Church<br>
+            Bulacan
+        </p>
+
+        <p>
+            <strong>Reception</strong><br>
+            Anselmo Resort
+        </p>
+
+        <p>
+            <strong>Date</strong><br>
+            June 29, 2026
+        </p>
+
+      <div class="mapButtons">
+
+        <a
+        href="https://maps.google.com/?q=Diocesan+Shrine+and+Parish+of+Nuestra+Señora+de+la+Asuncion+Bulakan+Bulacan"
+        target="_blank"
+        class="mapBtn">
+
+        ⛪ View Church Map
+
+        </a>
+
+
+        <a
+        href="https://www.google.com/maps/search/?api=1&query=Anselmos+Resort+Bulakan+Bulacan"
+        target="_blank"
+        class="mapBtn">
+
+        🌴 View Resort Map
+
+        </a>
+
+        </div>
+
+    </div>
+
+    <button onclick="go(4)">
+        Continue
+    </button>
+
+</section>
+
+<!-- SCREEN 4 -->
+<section id="s4" class="screen">
+
+    <h2>Our Photos</h2>
+
+    <div class="gallery">
+
+        <img src="photo1.jpg" alt="Photo 1">
+        <img src="photo2.jpg" alt="Photo 2">
+        <img src="photo3.jpg" alt="Photo 3">
+        <img src="photo4.jpg" alt="Photo 4">
+
+    </div>
+
+    <button onclick="go(5)">
+        Continue
+    </button>
+
+</section>
+
+<!-- SCREEN 5 -->
+<section id="s5" class="screen">
+
+    <h2>RSVP</h2>
+
+    <div class="card">
+
+        <input
+            id="name"
+            type="text"
+            placeholder="Your Name">
+
+        <p>Will you attend?</p>
+
+        <label>
+            <input
+                type="radio"
+                name="attend"
+                value="Yes">
+            Yes ❤️
+        </label>
+
+        <label>
+            <input
+                type="radio"
+                name="attend"
+                value="No">
+            No 😢
+        </label>
+
+        <input
+            id="guests"
+            type="number"
+            placeholder="Number of Guests"
+            min="1"
+            max="2">
+
+        <textarea
+            id="message"
+            placeholder="Message"></textarea>
+
+        <button onclick="submitRSVP()">
+            Submit RSVP
+        </button>
+
+    </div>
+
+</section>
+
+<!-- SCREEN 6 -->
+<section id="s6" class="screen">
+
+    <h2>Thank You ❤️</h2>
+
+    <p>
+        Your RSVP has been recorded.
+    </p>
+
+</section>
+
+<script src="script.js"></script>
+
+</body>
+</html>
