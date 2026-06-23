@@ -76,14 +76,14 @@ async function checkGuest(){
 
 
             // hide RSVP
+   go(6)
+            // const rsvp =
+            // document.getElementById("s5");
 
-            const rsvp =
-            document.getElementById("s5");
 
-
-            if(rsvp){
-                rsvp.style.display = "none";
-            }
+            // if(rsvp){
+            //     rsvp.style.display = "none";
+            // }
 
 
             // open details after reload
