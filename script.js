@@ -76,7 +76,7 @@ async function checkGuest(){
 
 
             // hide RSVP
-   go(6)
+            go(6)
             // const rsvp =
             // document.getElementById("s5");
 

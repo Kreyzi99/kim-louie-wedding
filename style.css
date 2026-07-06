@@ -44,6 +44,18 @@ body{
     );
     color:white;
 }
+#s2{ background-image: url("bg2.jpg"); }
+#s3{ background-image: url("bg3.jpg"); }
+#s4{ background-image: url("bg4.jpg"); }
+#s5{ background-image: url("bg5.jpg"); }
+#s6{ background-image: url("bg6.jpg"); }
+
+#s2, #s3, #s4, #s5, #s6{
+    background-size: auto 100%;
+    background-repeat: no-repeat;
+    background-position: center;
+}
+
 
 h1{
     font-family:'Playfair Display',serif;
@@ -109,7 +121,17 @@ button{
 button:hover{
     transform:scale(1.05);
 }
+.videoCard {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
 
+#storyVideo {
+    width: 500px;      /* Change to your preferred width */
+    height: 600px;     /* Change to your preferred height */
+    border-radius: 12px;
+}
 /* Music Button */
 
 #musicBtn{
